@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>了了了游 · 官方邮箱</title>
-<meta name="description" content="了了了岭工作室官方邮箱入口，team@game.leleleling.site">
+<meta name="description" content="了了了岭工作室官方邮箱，team@game.leleleling.site">
+<meta name="robots" content="index,follow">
 <meta name="theme-color" content="#4f46e5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><path d='M22 34h56v32H22z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/><path d='M22 36l28 20 28-20' fill='none' stroke='white' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <style>
@@ -46,26 +47,16 @@ body{
 .wrap{ width: 100%; max-width: 520px; }
 
 .brand{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 28px;
-  justify-content: center;
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px; justify-content: center;
 }
 .brand-mark{
-  width: 40px; height: 40px;
-  border-radius: 12px;
-  background: var(--primary);
-  display: grid;
-  place-items: center;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--primary); display: grid; place-items: center;
   box-shadow: 0 8px 20px rgba(79,70,229,.28);
 }
 .brand-mark svg{ width: 22px; height: 22px; }
-.brand-name{
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: .02em;
-}
+.brand-name{ font-size: 17px; font-weight: 600; letter-spacing: .02em; }
 
 .card{
   background: var(--card-bg);
@@ -78,109 +69,66 @@ body{
   text-align: center;
 }
 
-h1{
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  margin-bottom: 10px;
-}
-.sub{
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 28px;
-}
+h1{ font-size: 26px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 10px; }
+.sub{ font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 26px; }
 
-.addresses{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; text-align: left; }
+.addresses{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; text-align: left; }
 .addr{
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 16px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; border-radius: 16px;
   background: rgba(79,70,229,.06);
   border: 1px solid rgba(79,70,229,.12);
-  cursor: pointer;
+  cursor: pointer; user-select: none;
   transition: background .2s, transform .15s;
-  user-select: none;
 }
 .addr:hover{ background: rgba(79,70,229,.11); transform: translateY(-1px); }
 .addr:active{ transform: translateY(0); }
-.addr-dot{
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--primary); flex: 0 0 auto;
-}
+.addr-dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--primary); flex: 0 0 auto; }
 .addr-body{ flex: 1; min-width: 0; }
 .addr-mail{
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14.5px; font-weight: 600;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   word-break: break-all;
 }
-.addr-tag{
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-.addr-copy{
-  font-size: 11px;
-  color: var(--primary);
-  opacity: .8;
-  flex: 0 0 auto;
-}
+.addr-tag{ font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.addr-copy{ font-size: 11px; color: var(--primary); opacity: .8; flex: 0 0 auto; }
 
+.hint{
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(148,163,184,.08);
+}
+.hint strong{ color: var(--text-main); font-weight: 600; }
+
+/* 仅管理员可见：默认完全隐藏 */
+.admin-box{ display: none; margin-top: 20px; }
+.admin-box.on{ display: flex; }
 .btn{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--primary);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 15px; border-radius: 16px;
+  background: var(--primary); color: #fff;
+  font-size: 15px; font-weight: 600; text-decoration: none;
   transition: background .2s, transform .15s;
   box-shadow: 0 10px 24px rgba(79,70,229,.30);
 }
 .btn:hover{ background: var(--primary-hover); transform: translateY(-1px); }
-.btn:active{ transform: translateY(0); }
-.btn svg{ width: 18px; height: 18px; }
-
-.note{
-  margin-top: 20px;
-  font-size: 12.5px;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-.note a{ color: var(--primary); text-decoration: none; }
-.note a:hover{ text-decoration: underline; }
+.btn svg{ width: 17px; height: 17px; }
 
 footer{
-  margin-top: 28px;
-  font-size: 12px;
-  color: var(--text-muted);
-  text-align: center;
-  line-height: 1.8;
+  margin-top: 28px; font-size: 12px; color: var(--text-muted);
+  text-align: center; line-height: 1.8;
 }
 footer .sep{ opacity: .4; margin: 0 8px; }
 
 .toast{
-  position: fixed;
-  bottom: 32px;
-  left: 50%;
+  position: fixed; bottom: 32px; left: 50%;
   transform: translate(-50%, 20px);
-  background: rgba(30,41,59,.92);
-  color: #fff;
-  padding: 11px 20px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  opacity: 0;
-  pointer-events: none;
+  background: rgba(30,41,59,.92); color: #fff;
+  padding: 11px 20px; border-radius: 12px;
+  font-size: 13.5px; opacity: 0; pointer-events: none;
   transition: opacity .25s, transform .25s;
   backdrop-filter: blur(8px);
 }
@@ -189,7 +137,7 @@ footer .sep{ opacity: .4; margin: 0 8px; }
 @media (max-width: 480px){
   .card{ padding: 32px 22px 26px; border-radius: 24px; }
   h1{ font-size: 22px; }
-  .addr-mail{ font-size: 13.5px; }
+  .addr-mail{ font-size: 13px; }
 }
 </style>
 </head>
@@ -208,7 +156,7 @@ footer .sep{ opacity: .4; margin: 0 8px; }
 
   <div class="card">
     <h1>官方邮箱</h1>
-    <p class="sub">工作室统一对外信箱<br>开发者投稿 · 玩家反馈 · 商务合作</p>
+    <p class="sub">开发者投稿 · 玩家反馈 · 商务合作</p>
 
     <div class="addresses">
       <div class="addr" data-mail="team@game.leleleling.site">
@@ -219,34 +167,35 @@ footer .sep{ opacity: .4; margin: 0 8px; }
         </div>
         <span class="addr-copy">复制</span>
       </div>
-      <div class="addr" data-mail="leleleling@leleleling.site">
+      <div class="addr" data-mail="leleleling@mail.leleleling.site">
         <span class="addr-dot"></span>
         <div class="addr-body">
-          <div class="addr-mail">leleleling@leleleling.site</div>
+          <div class="addr-mail">leleleling@mail.leleleling.site</div>
           <div class="addr-tag">主理人信箱</div>
         </div>
         <span class="addr-copy">复制</span>
       </div>
     </div>
 
-    <a class="btn" href="https://www.larksuite.com/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M15 3h6v6"/><path d="M10 14L21 3"/>
-        <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
-      </svg>
-      进入邮箱
-    </a>
+    <div class="hint">
+      点击任意地址即可复制。<br>
+      直接用你的邮箱 <strong>发送到上面任一地址</strong> 就能联系到我们，不需要在这里登录。
+    </div>
 
-    <p class="note">
-      邮箱由 Lark 托管，登录后点击 <strong>Mail</strong> 图标即可收发。<br>
-      转发的邮件如果收不到，先翻一下垃圾箱。
-    </p>
+    <!-- 只有地址后面带 #admin 才会显示 -->
+    <div class="admin-box" id="adminBox">
+      <a class="btn" href="https://www.larksuite.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6"/><path d="M10 14L21 3"/>
+          <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>
+        </svg>
+        进入邮箱后台
+      </a>
+    </div>
   </div>
 
   <footer>
     Leleleling Studio <span class="sep">·</span> 了了了岭工作室
-    <br>
-    game.leleleling.site
   </footer>
 
 </div>
@@ -254,6 +203,11 @@ footer .sep{ opacity: .4; margin: 0 8px; }
 <div class="toast" id="toast">已复制</div>
 
 <script>
+// 登录入口只对带 #admin 的地址开放
+if (location.hash === '#admin') {
+  document.getElementById('adminBox').classList.add('on');
+}
+
 document.querySelectorAll('.addr').forEach(function(el){
   el.addEventListener('click', function(){
     var mail = el.getAttribute('data-mail');
