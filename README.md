@@ -12,28 +12,26 @@
 
 ## 文件
 
-- `index.html` — 唯一的页面文件，样式全部内联，无外部依赖
+- `index.html` — 页面，样式全部内联，无外部依赖
+- `CNAME` — GitHub Pages 自定义域名声明，别删
 
 ## 部署
 
-```bash
-cd ~/Documents/GitHub/lelele-mail
-surge . mail.leleleling.site
-```
+推到 main 分支自动发布，无需其他操作。
 
-Surge 会自动为自定义域名签发 Let's Encrypt 证书。国内访问可能需要代理。
+```bash
+git add -A && git commit -m "..." && git push
+```
 
 ## DNS
 
-| 类型 | 名称 | 值 |
-|---|---|---|
-| CNAME | mail | na-west1.surge.sh |
+不需要单独记录。`*.leleleling.site` 泛解析已指向 `lelelelingstudio.github.io`，GitHub Pages 按 Host 头路由到本仓库。
 
-只用 DNS，不开代理。
+**注意**：不要给 `mail` 单独加 CNAME 记录。一旦加了，它会覆盖泛解析，反而要额外维护。
 
 ## 改内容
 
-直接编辑 `index.html`，重新执行部署命令即可。两个邮箱地址在 HTML 里的 `data-mail` 属性和 `.addr-mail` 文本中，改的时候两处都要改。
+编辑 `index.html` 后推上去即可。两个邮箱地址在 `data-mail` 属性和 `.addr-mail` 文本里，改的时候两处都要改。
 
 ## 后续可能
 
