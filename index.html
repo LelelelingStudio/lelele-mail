@@ -103,9 +103,8 @@ h1{ font-size: 26px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 10
 }
 .hint strong{ color: var(--text-main); font-weight: 600; }
 
-/* 仅管理员可见：默认完全隐藏 */
-.admin-box{ display: none; margin-top: 20px; }
-.admin-box.on{ display: flex; }
+/* 后台入口：常驻显示，作为快捷方式 */
+.admin-box{ display: flex; margin-top: 20px; }
 .btn{
   display: flex; align-items: center; justify-content: center; gap: 8px;
   width: 100%; padding: 15px; border-radius: 16px;
@@ -167,14 +166,14 @@ footer .sep{ opacity: .4; margin: 0 8px; }
         </div>
         <span class="addr-copy">复制</span>
       </div>
-      </div>
+    </div>
 
     <div class="hint">
       点击地址即可复制。<br>
       直接用你的邮箱 <strong>发送到上面的地址</strong> 就能联系到我们，不需要在这里登录。
     </div>
 
-    <!-- 只有地址后面带 #admin 才会显示 -->
+    <!-- 快捷入口：随时可用 -->
     <div class="admin-box" id="adminBox">
       <a class="btn" href="https://www.larksuite.com/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -195,11 +194,6 @@ footer .sep{ opacity: .4; margin: 0 8px; }
 <div class="toast" id="toast">已复制</div>
 
 <script>
-// 登录入口只对带 #admin 的地址开放
-if (location.hash === '#admin') {
-  document.getElementById('adminBox').classList.add('on');
-}
-
 document.querySelectorAll('.addr').forEach(function(el){
   el.addEventListener('click', function(){
     var mail = el.getAttribute('data-mail');
